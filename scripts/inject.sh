@@ -29,7 +29,9 @@ case $action in
   kill)
     u=$(unit "${2:-}")
     mark kill "127.0.0.1:$2"
-    systemctl kill --signal=SIGKILL "$u"
+    # Each instance is one Go process. Target it explicitly: this ECS returns
+    # EINVAL for auxiliary-process signalling after signalling the main process.
+    systemctl kill --kill-whom=main --signal=SIGKILL "$u"
     ;;
   pause)
     secs=${3:-}
@@ -43,9 +45,9 @@ case $action in
       target=127.0.0.1:$2
     fi
     mark pause "$target"
-    for u in "${units[@]}"; do systemctl kill --signal=SIGSTOP "$u"; done
+    for u in "${units[@]}"; do systemctl kill --kill-whom=main --signal=SIGSTOP "$u"; done
     sleep "$secs"
-    for u in "${units[@]}"; do systemctl kill --signal=SIGCONT "$u"; done
+    for u in "${units[@]}"; do systemctl kill --kill-whom=main --signal=SIGCONT "$u"; done
     mark resume "$target"
     ;;
   slow | restore)
