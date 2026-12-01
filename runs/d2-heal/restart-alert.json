@@ -1,0 +1,12 @@
+{
+  "query": "sum(changes(process_start_time_seconds{job=\"instances\"}[10m]))",
+  "result": [
+    {
+      "metric": {},
+      "value": [
+        1796152279.56,
+        "20"
+      ]
+    }
+  ]
+}

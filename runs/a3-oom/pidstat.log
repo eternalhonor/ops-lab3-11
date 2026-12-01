@@ -1,0 +1,69 @@
+Linux 6.8.0-136-generic (ecs-6c05) 	2026-12-02 	_x86_64_	(2 CPU)
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:05        0   1900724    1.00    3.00    0.00    0.00    4.00     1  20912.00      0.00 1331676   92160   5.07      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:06        0   1900724    1.00    1.00    0.00    0.00    2.00     1   4170.00      0.00 1397284  108800   5.98      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:07        0   1900724    1.00    1.00    0.00    0.00    2.00     1   8206.00      0.00 1397284  141568   7.79      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:08        0   1900724    0.00    1.00    0.00    0.00    1.00     1   4242.00      0.00 1397284  157196   8.65      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:09        0   1900724    1.00    1.00    0.00    0.00    2.00     1   2207.00      0.00 1397284   82612   4.54      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:10        0   1900724    1.00    1.00    0.00    0.00    2.00     1  10627.00      0.00 1397284  125108   6.88      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:11        0   1900724    0.00    1.00    0.00    0.00    1.00     1   3978.00      0.00 1397284  140456   7.73      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:12        0   1900724    0.00    1.00    0.00    0.00    1.00     1   4119.00      0.00 1397284   79500   4.37      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:13        0   1900724    1.00    2.00    0.00    0.00    3.00     1  11419.00      0.00 1397284  108640   5.98      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:14        0   1900724    1.00    0.00    0.00    0.00    1.00     1     24.00      0.00 1397284  108768   5.98      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:15        0   1900724    1.00    1.00    0.00    0.00    2.00     1   4254.00      0.00 1397284  124988   6.88      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:16        0   1900724    1.00    0.00    0.00    0.00    1.00     1    153.00      0.00 1397284  108708   5.98      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:17        0   1900724    0.00    1.00    0.00    0.00    1.00     1   2212.00      0.00 1397284   92984   5.11      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:18        0   1900724    1.00    1.00    0.00    0.00    2.00     1    155.00      0.00 1397284   92936   5.11      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:19        0   1900724    1.00    1.00    0.00    0.00    2.00     1   8076.00      0.00 1397284  125064   6.88      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:20        0   1900724    0.00    0.00    0.00    0.00    0.00     1    154.00      0.00 1397284  125156   6.88      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:21        0   1900724    1.00    1.00    0.00    0.00    2.00     1     29.00      0.00 1397284   75380   4.15      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:22        0   1900724    0.00    0.00    0.00    0.00    0.00     1    200.00      0.00 1397284   75628   4.16      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:23        0   1900724    1.00    1.00    0.00    0.00    2.00     1   8306.00      0.00 1397284  108780   5.98      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:24        0   1900724    1.00    2.00    0.00    0.00    3.00     1  10320.00      0.00 1397284   79572   4.38      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:25        0   1900724    1.00    2.00    0.00    0.00    3.00     1  13315.00      0.00 1397284  132820   7.31      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command
+00:14:26        0   1900724    1.00    3.00    0.00    0.00    4.00     1  18614.00      0.00 1462892  206644  11.37      0.00      0.00  enrolld
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM   cswch/s nvcswch/s  Command

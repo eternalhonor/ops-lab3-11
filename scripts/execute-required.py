@@ -116,6 +116,7 @@ def bcd(name, plan, actions=(), snapshot_restarts=False):
         delay=at-(time.monotonic()-started)
         if delay>0: time.sleep(delay)
         if args[0]=='rollout':
+            run(['bash','scripts/inject.sh','mark',args[1].split('mode=')[-1]+'-rollout'])
             timers.append(subprocess.Popen(['curl','-fsS','-X','POST',args[1]]))
         else: run(['bash','scripts/inject.sh',*args])
     if snapshot_restarts:
@@ -130,6 +131,7 @@ def bcd(name, plan, actions=(), snapshot_restarts=False):
         if p.wait()!=0: raise RuntimeError('rollout failed')
 
 try:
+    assert not any(RUNS.iterdir()), 'Full driver requires an empty runs directory in a separate fresh workspace; preserve submitted measurements.'
     status('build-and-environment')
     run(['make','build','test'])
     evidence('environment','All measurements on a single Huawei ECS; optional O1-O7 excluded.')
@@ -178,20 +180,37 @@ try:
     evidence('a3-remedies',f'Baseline RSS={baseline:.3f} MiB; observed report inflight max={max_inflight}; MemoryMax=ceil((baseline+max_inflight*8*2)*1.1/16)*16={limit}M. Concurrency floor((200-baseline-16)/16)={concurrent}; extra 16 MiB reserved.')
     start_a(memory=f'{limit}M'); status('a3-limit'); a_load('a3-limit','10,20,30',True)
     start_a(memory='200M',extra=['-report-max',str(concurrent)]); status('a3-bounded'); a_load('a3-bounded','10,20,30',True)
+    evidence('a3-recalibration', 'Initial 192M remedy underestimated peak because OOM removed samples. Before retest: measure target 20 rps at 512M, use observed maximum memory and GC-adjusted peak inflight, then add 10% and round upward. Finite test does not establish an unbounded Poisson worst case.')
+    start_a(memory='512M')
+    a_load('a3-calibrate20','20,20',True)
+    r=rows('a3-calibrate20')
+    peak=max(float(x['report_inflight_max']) for x in r if number(x.get('report_inflight_max')) is not None)
+    current=max(float(x['mem_current_max_mb']) for x in r if number(x.get('mem_current_max_mb')) is not None)
+    limit=math.ceil(max(current,baseline+peak*8*2)*1.1/16)*16
+    evidence('a3-limit-retest-parameters', f'Observed peak inflight={peak}; observed cgroup memory peak={current} MiB; baseline={baseline} MiB. Limit=ceil(max(observed memory,baseline+peak*8*2)*1.1/16)*16={limit}M. Objective is 20 rps; 30 rps is boundary validation, not an unconditional guarantee.')
+    start_a(memory=f'{limit}M')
+    a_load('a3-limit-retest','10,20,30',True)
+    (RUNS/'a3-limit-retest'/'final-service-state.txt').write_text(run(['systemctl','show','-p','ActiveState,Result,ExecMainStatus','lab3-a'],capture=True).stdout)
+    run(['systemctl','stop','lab3-a'],False)
     run(['systemctl','stop','lab3-a']); run(['systemctl','reset-failed','lab3-a'],False)
     start_lb(); start_sc(1,['-mode','fixed','-replicas','1'])
-    bcd('b0-one','20@20s,40@20s,60@20s,80@20s,100@20s')
+    bcd('b0-one','20@20s,40@20s,60@20s,80@20s,100@20s,120@20s,140@20s,160@20s,200@20s')
     capacity=[]
     for r in rows('b0-one','steps.csv'):
         if r.get('step')=='all': continue
         ok=number(r.get('ok_rps'))
         errors=number(r.get('error_rate'))
-        if ok and errors==0: capacity.append(ok)
+        if errors is None or errors>0: break
+        if ok: capacity.append(ok)
     if not capacity: raise RuntimeError('no error-free B0 stage')
+    if not any(float(r['error_rate'])>0 for r in rows('b0-one','steps.csv') if r['step']!='all'): raise RuntimeError('capacity not bracketed; extend rates')
     upper=max(capacity); C=.7*upper; peak=max(10,round(4*C/10)*10); base=max(1,round(peak/10))
     plan=run(['bash','scripts/plan.sh',base,peak],capture=True).stdout.strip().splitlines()[-1]
-    status('b-predictions',upper=upper,C=C,P=peak,base=base,plan=plan)
+    status('b-predictions',upper=upper,C=C,P=peak,base=base,plan=plan,B_repeated=True)
     evidence('b-predictions',f'B0 upper={upper}; C=0.7*upper={C}; P={peak}, base={base}, plan={plan}. Four replicas expected at peak. Cold path ~20+60+2 health-check seconds plus 5 s scrape/15 s rate window/15 s decision alignment. Reactive deficit likely lasts ~100-130 seconds after ramp starts; schedule +20s=4 should be ready before t=120. Downscale min restored at +480s.')
+    (RUNS/'b-predictions'/'selection.json').write_text(json.dumps({'C':C,'peak':peak,'repeated':True},indent=2))
+    (RUNS/'b-predictions'/'rounding-prediction.txt').write_text(time.strftime('%FT%T%z')+f'\nRounding P to 10 gives P={peak}, 4C={4*C:.3f}; strict ceil(P/C)={math.ceil(peak/C)}, max replicas=4. Verify fixed baseline empirically; rounding and the controller tolerance prevent a strict capacity guarantee.\n')
+    (RUNS/'cd-extra-prediction.txt').write_text(time.strftime('%FT%T%z')+f'\nBefore C/D: load={round(2*C)}, approximately {round(2*C)/3:.1f} rps per replica. Default 2-4.5 s detection exposes approximately {round(2*C)/3*2:.0f}-{round(2*C)/3*4.5:.0f} requests. Naive rollout warming can fail approximately {round(2*C)*60} requests in a first-order 3*(load/3)*60 calculation; health checks can change the routing and result. Graceful expected around 255 s, near-zero transition errors with sufficient spare capacity.\n')
     cpu='avg(rate(cgroup_cpu_usage_seconds_total{job="instances"}[15s])) / ${quota}'
     qps='sum(rate(lb_requests_total{backend!="none"}[15s])) / count(up{job="instances"} == 1)'
     for name,n,args in [('b1-fixed',4,['-mode','fixed','-replicas','4']),
@@ -218,9 +237,12 @@ try:
         start_lb(opts); wait_ready(3); time.sleep(5)
         bcd(name,f'{round(2*C)}@120s',[(40,['pause','all','2'])])
     for name,opts in [('c3-slow',[]),('c3-outlier',['-outlier'])]:
-        start_lb(opts); wait_ready(3); time.sleep(5)
+        start_lb(opts)
+        # C1 replaced a process and may reuse its port. Reset the fixed pool
+        # before each slow comparison so both runs inject the same live port.
+        start_sc(3,['-mode','fixed','-replicas','3'])
         bcd(name,cplan,[(60,['slow','8102',str(slowq)]),(180,['restore','8102','25'])])
-    evidence('d-predictions',f'Load={round(2*C)} rps. Naive: 3 replacements separated 5 s, new process warms 60s, expect 503/connection errors during missing/unready backends. Graceful: 3*(20s pull+60s warmup+~2-5s checks+~2s drain), ~250-270s total. D2 each replica ~{round(2*C)/3:.3f} rps; leak 16KiB/request => ~{round(2*C)/3*16/1024:.3f}MiB/s. 64MiB cap minus runtime/GC overhead gives tens to a few hundred seconds to OOM, similar workloads may correlate restarts and reduce all capacity together.')
+    evidence('d-predictions',f'Load={round(2*C)} rps. Naive: 3 replacements separated 5 s, new process warms 60s, expect 503/connection errors during missing/unready backends. Graceful: 3*(20s pull+60s warmup+~2-5s checks+~2s drain), ~250-270s total. D2 each replica ~{round(2*C)/3:.3f} rps; leak 16KiB/request => ~{round(2*C)/3*16/1024:.3f}MiB/s. Using measured baseline RSS {params["baseline_rss_mib"]:.3f} MiB as a rough proxy, (64-baseline)/leak_rate predicts {(64-params["baseline_rss_mib"])/(round(2*C)/3*16/1024):.1f}s to first OOM without extra GC retention, or about half that with 2x memory allowance. These are bounds for a prediction, not measured OOM times; runtime pages and allocation bursts can change them. Similar workloads may correlate restarts and reduce all capacity together.')
     start_lb(); wait_ready(3)
     bcd('d1-naive',f'{round(2*C)}@180s',[(30,['rollout','http://127.0.0.1:8091/rollout?version=v2&mode=naive'])])
     wait_ready(3)

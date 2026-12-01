@@ -1,0 +1,2 @@
+2026-12-02T00:09:50+0800
+100 ms cycle, CPUQuota=50%: 1 thread runs 50 ms/stops 50 ms; 2 threads each run 25 ms/stop 75 ms; predict GOMAXPROCS=2 on this 2-vCPU host.

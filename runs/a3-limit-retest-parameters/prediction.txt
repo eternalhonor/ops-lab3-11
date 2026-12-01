@@ -1,0 +1,2 @@
+2026-12-02T00:18:51+0800
+Observed peak inflight=19.0; observed cgroup memory peak=311.383 MiB; baseline=8.7421875 MiB. Limit=ceil(max(observed memory,baseline+peak*8*2)*1.1/16)*16=352M. Objective is 20 rps; 30 rps is boundary validation, not an unconditional guarantee.

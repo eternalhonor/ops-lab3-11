@@ -1,0 +1,11 @@
+Result=success
+NRestarts=6
+ExecMainStatus=0
+
+Result=success
+NRestarts=6
+ExecMainStatus=0
+
+Result=success
+NRestarts=6
+ExecMainStatus=0

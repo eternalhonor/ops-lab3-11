@@ -1,0 +1,2 @@
+2026-12-02T00:23:30+0800
+B0 upper=99.8; C=0.7*upper=69.86; P=280, base=28, plan=28@120s,28~280@30s,280@300s,280~28@60s,28@120s. Four replicas expected at peak. Cold path ~20+60+2 health-check seconds plus 5 s scrape/15 s rate window/15 s decision alignment. Reactive deficit likely lasts ~100-130 seconds after ramp starts; schedule +20s=4 should be ready before t=120. Downscale min restored at +480s.

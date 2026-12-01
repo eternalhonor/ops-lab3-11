@@ -1,0 +1,14 @@
+{
+  "stage": "FAILED",
+  "time": "2026-12-02T02:09:25+0800",
+  "cpu_ms": 4.19956,
+  "R": 95,
+  "baseline_rss_mib": 8.7421875,
+  "upper": 119.9,
+  "C": 83.92999999999999,
+  "P": 340,
+  "base": 34,
+  "plan": "34@120s,34~340@30s,340@300s,340~34@60s,34@120s",
+  "B_repeated": true,
+  "error": "CalledProcessError(1, ['bash', 'scripts/inject.sh', 'kill', '8102'])"
+}

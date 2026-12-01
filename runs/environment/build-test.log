@@ -1,0 +1,21 @@
+2026-12-02T00:09:13+0800 build-and-environment {}
++ make build test
+go build -o bin/enrolld ./cmd/enrolld
+go build -o bin/loadgen ./cmd/loadgen
+go build -o bin/promsteps ./cmd/promsteps
+go build -o bin/lbd ./cmd/lbd
+go build -o bin/scaler ./cmd/scaler
+go build -o bin/lab3sum ./cmd/lab3sum
+go test -count=1 ./...
+ok  	enroll-lab/cmd/enrolld	1.531s
+ok  	enroll-lab/cmd/lab3sum	0.002s
+ok  	enroll-lab/cmd/lbd	0.132s
+ok  	enroll-lab/cmd/loadgen	6.163s
+ok  	enroll-lab/cmd/promsteps	0.004s
+ok  	enroll-lab/cmd/scaler	0.002s
+ok  	enroll-lab/internal/metrics	0.003s
++ bash -c lscpu; free -m; swapon --show; uname -r; cat /etc/os-release; systemctl --version | head -n 1; stat -fc %T /sys/fs/cgroup; cat /sys/fs/cgroup/cgroup.controllers; go version; tools/prometheus --version; tools/node_exporter --version
++ systemd-run --unit=lab3-node-exporter --working-directory=/root/lab3 -p AllowedCPUs=0 /root/lab3/tools/node_exporter --web.listen-address=127.0.0.1:9100
+Running as unit: lab3-node-exporter.service; invocation ID: a36395871d214cc18e5506c0acc200e6
++ systemd-run --unit=lab3-prometheus --working-directory=/root/lab3 -p AllowedCPUs=0 /root/lab3/tools/prometheus --config.file=deploy/prometheus.yml --storage.tsdb.path=/dev/shm/lab3-prom --web.listen-address=127.0.0.1:19090
+Running as unit: lab3-prometheus.service; invocation ID: e8b43450dea44458886a4b5f40f50bb6

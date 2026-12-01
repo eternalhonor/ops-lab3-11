@@ -1,0 +1,2 @@
+2026-12-02T00:10:59+0800
+Before changing quota: baseline CPU 4.19956 ms/request; R=95 aims at 0.4 core. At 50% expect nonzero throttled cycles and elevated p99 due to burst parallelism despite average < limit. Limit remedy estimates 0.4/0.7=0.572 core, rounded up to 60%; concurrency remedy GOMAXPROCS=1. Exact ratios must be measured.

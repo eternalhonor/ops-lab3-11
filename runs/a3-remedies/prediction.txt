@@ -1,0 +1,2 @@
+2026-12-02T00:15:05+0800
+Baseline RSS=8.742 MiB; observed report inflight max=10; MemoryMax=ceil((baseline+max_inflight*8*2)*1.1/16)*16=192M. Concurrency floor((200-baseline-16)/16)=10; extra 16 MiB reserved.

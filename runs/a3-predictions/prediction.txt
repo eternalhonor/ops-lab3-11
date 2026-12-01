@@ -1,0 +1,2 @@
+2026-12-02T00:13:54+0800
+W=0.5 s gives mean inflight 5,10,15 at 10,20,30 rps; active report payload 40,80,120 MiB plus baseline. GC may retain ~2x live payload; predict 30 rps most likely OOM at 200 MiB, possibly 20 depending runtime/baseline. RSS is not simply live heap. Swap disabled.

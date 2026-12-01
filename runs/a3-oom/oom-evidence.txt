@@ -1,0 +1,26 @@
+Result=oom-kill
+ExecMainStatus=9
+ActiveState=failed
+Dec 02 00:10:11 ecs-6c05 systemd[1]: Started lab3-a.service - /root/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /root/lab3/data/a -work 2000000.
+Dec 02 00:10:11 ecs-6c05 enrolld[1899527]: 2026/12/02 00:10:11 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=2；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=2000000、pool=32、db-ms=2；写：sync=each
+Dec 02 00:13:02 ecs-6c05 enrolld[1899527]: 2026/12/02 00:13:02 收到停止信号：/readyz 改为 503，2s 后停止接收新请求
+Dec 02 00:13:02 ecs-6c05 systemd[1]: Stopping lab3-a.service - /root/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /root/lab3/data/a -work 2000000...
+Dec 02 00:13:04 ecs-6c05 enrolld[1899527]: 2026/12/02 00:13:04 已停止
+Dec 02 00:13:04 ecs-6c05 systemd[1]: lab3-a.service: Deactivated successfully.
+Dec 02 00:13:04 ecs-6c05 systemd[1]: Stopped lab3-a.service - /root/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /root/lab3/data/a -work 2000000.
+Dec 02 00:13:04 ecs-6c05 systemd[1]: lab3-a.service: Consumed 54.399s CPU time.
+Dec 02 00:13:04 ecs-6c05 systemd[1]: Started lab3-a.service - /root/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /root/lab3/data/a -work 2000000.
+Dec 02 00:13:05 ecs-6c05 enrolld[1900489]: 2026/12/02 00:13:05 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=1；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=2000000、pool=32、db-ms=2；写：sync=each
+Dec 02 00:13:54 ecs-6c05 enrolld[1900489]: 2026/12/02 00:13:54 收到停止信号：/readyz 改为 503，2s 后停止接收新请求
+Dec 02 00:13:54 ecs-6c05 systemd[1]: Stopping lab3-a.service - /root/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /root/lab3/data/a -work 2000000...
+Dec 02 00:13:56 ecs-6c05 enrolld[1900489]: 2026/12/02 00:13:56 已停止
+Dec 02 00:13:56 ecs-6c05 systemd[1]: lab3-a.service: Deactivated successfully.
+Dec 02 00:13:56 ecs-6c05 systemd[1]: Stopped lab3-a.service - /root/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /root/lab3/data/a -work 2000000.
+Dec 02 00:13:56 ecs-6c05 systemd[1]: lab3-a.service: Consumed 15.253s CPU time.
+Dec 02 00:13:56 ecs-6c05 systemd[1]: Started lab3-a.service - /root/lab3/bin/enrolld -addr 127.0.0.1:8081 -data /root/lab3/data/a.
+Dec 02 00:13:56 ecs-6c05 enrolld[1900724]: 2026/12/02 00:13:56 enrolld v1 监听 127.0.0.1:8081；GOMAXPROCS=2；cgroup /sys/fs/cgroup/system.slice/lab3-a.service；预热 0s；读：work=200000、pool=32、db-ms=2；写：sync=each
+Dec 02 00:14:26 ecs-6c05 systemd[1]: lab3-a.service: A process of this unit has been killed by the OOM killer.
+Dec 02 00:14:26 ecs-6c05 systemd[1]: lab3-a.service: Main process exited, code=killed, status=9/KILL
+Dec 02 00:14:26 ecs-6c05 systemd[1]: lab3-a.service: Failed with result 'oom-kill'.
+[3208265.565398] enrolld invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[3208265.565536] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=lab3-a.service,mems_allowed=0,oom_memcg=/system.slice/lab3-a.service,task_memcg=/system.slice/lab3-a.service,task=enrolld,pid=1900724,uid=0

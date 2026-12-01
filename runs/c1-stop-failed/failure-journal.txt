@@ -1,0 +1,22 @@
+Dec 02 02:08:25 ecs-6c05 python3[1924775]: 2026-12-02T02:08:25+0800 c1-stop {}
+Dec 02 02:08:25 ecs-6c05 python3[1948095]: == loadgen（结果写进 runs/c1-stop/）
+Dec 02 02:08:25 ecs-6c05 python3[1948122]: loadgen：GET http://127.0.0.1:8080/api/courses/1，1 个阶段共 4m0s，到达过程 poisson，超时 2s，GOMAXPROCS=1
+Dec 02 02:09:25 ecs-6c05 python3[1924775]: + bash scripts/inject.sh kill 8102
+Dec 02 02:09:25 ecs-6c05 python3[1948546]: 已记录：kill 127.0.0.1:8102
+Dec 02 02:09:25 ecs-6c05 systemctl[1948551]: Failed to kill unit lab3-inst-8102.service: Failed to send signal SIGKILL to auxiliary processes: Invalid argument
+Dec 02 02:09:25 ecs-6c05 python3[1924775]: 2026-12-02T02:09:25+0800 FAILED {'error': "CalledProcessError(1, ['bash', 'scripts/inject.sh', 'kill', '8102'])"}
+Dec 02 02:09:25 ecs-6c05 python3[1924775]: Traceback (most recent call last):
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:   File "/root/lab3/scripts/resume-cd.py", line 177, in <module>
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:     bcd('c1-stop',cplan,[(60,['kill','8102']),(160,['pause','8103','20'])])
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:   File "/root/lab3/scripts/resume-cd.py", line 121, in bcd
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:     else: run(['bash','scripts/inject.sh',*args])
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:   File "/root/lab3/scripts/resume-cd.py", line 24, in run
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:     return subprocess.run(list(map(str,args)), check=check, text=True,
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:   File "/usr/lib/python3.12/subprocess.py", line 571, in run
+Dec 02 02:09:25 ecs-6c05 python3[1924775]:     raise CalledProcessError(retcode, process.args,
+Dec 02 02:09:25 ecs-6c05 python3[1924775]: subprocess.CalledProcessError: Command '['bash', 'scripts/inject.sh', 'kill', '8102']' returned non-zero exit status 1.
+Dec 02 02:09:25 ecs-6c05 systemd[1]: lab3-required-cd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 02 02:09:25 ecs-6c05 systemd[1]: lab3-required-cd.service: Failed with result 'exit-code'.
+Dec 02 02:09:25 ecs-6c05 systemd[1]: lab3-required-cd.service: Consumed 2min 45.759s CPU time, 18.9M memory peak, 0B memory swap peak.

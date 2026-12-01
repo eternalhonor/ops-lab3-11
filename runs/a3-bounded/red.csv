@@ -1,0 +1,4 @@
+step,target_rps,server_rps,server_error_rate,server_p99_ms,server_mean_ms,inflight_avg,cpu_ms_per_req,sched_wait_p99_ms,gomaxprocs,cg_limit_cores,cg_cpu_cores,throttle_ratio,throttled_s_per_s,mem_limit_mb,mem_current_max_mb,rss_max_mb,heap_max_mb,report_inflight_max,gc_per_s
+1,10,8.85714,0,995,501.877,3.8,1.76402,0.0825,2,0,0.0156235,NaN,0,200,132.879,137.922,113.359,9,1.71429
+2,20,20,0.232143,993.488,385.201,7.73333,1.11947,0.217,2,0,0.0223885,NaN,0,200,165.102,170.094,153.409,10,1.85714
+3,30,31.2143,0.425629,991.295,287.936,8.73333,0.651918,0.67,2,0,0.020349,NaN,0,200,165.227,170.281,153.431,10,1.85714

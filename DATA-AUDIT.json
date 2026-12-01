@@ -1,0 +1,183 @@
+{
+  "checks": "passed",
+  "analysis_chinese_characters": {
+    "1": 312,
+    "2": 343,
+    "3": 375,
+    "4": 392
+  },
+  "runs": [
+    {
+      "run": "a2-base",
+      "sent": 1845,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "a2-gmp1",
+      "sent": 3791,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "a2-limit60",
+      "sent": 3791,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "a2-q100",
+      "sent": 3791,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "a2-q50",
+      "sent": 3791,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "a3-bounded",
+      "sent": 1201,
+      "errors": 353,
+      "warnings": 0
+    },
+    {
+      "run": "a3-calibrate20",
+      "sent": 794,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "a3-limit",
+      "sent": 1201,
+      "errors": 982,
+      "warnings": 0
+    },
+    {
+      "run": "a3-limit-retest",
+      "sent": 1201,
+      "errors": 585,
+      "warnings": 0
+    },
+    {
+      "run": "a3-oom",
+      "sent": 1201,
+      "errors": 983,
+      "warnings": 0
+    },
+    {
+      "run": "b0-one",
+      "sent": 18530,
+      "errors": 3883,
+      "warnings": 0
+    },
+    {
+      "run": "b0-one-initial",
+      "sent": 5992,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "b1-fixed",
+      "sent": 127011,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "b1-fixed-initial",
+      "sent": 104678,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "b2-cpu",
+      "sent": 127011,
+      "errors": 19674,
+      "warnings": 0
+    },
+    {
+      "run": "b2-cpu-initial",
+      "sent": 104678,
+      "errors": 12118,
+      "warnings": 0
+    },
+    {
+      "run": "b2-qps",
+      "sent": 127011,
+      "errors": 18893,
+      "warnings": 0
+    },
+    {
+      "run": "b2-qps-initial",
+      "sent": 104678,
+      "errors": 10907,
+      "warnings": 0
+    },
+    {
+      "run": "b3-sched",
+      "sent": 127011,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "b3-sched-initial",
+      "sent": 104678,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "c1-stop",
+      "sent": 40501,
+      "errors": 236,
+      "warnings": 0
+    },
+    {
+      "run": "c1-stop-failed",
+      "status": "aborted attempt preserved; excluded from completed-run accounting"
+    },
+    {
+      "run": "c2-default",
+      "sent": 20360,
+      "errors": 25,
+      "warnings": 0
+    },
+    {
+      "run": "c2-sensitive",
+      "sent": 20360,
+      "errors": 435,
+      "warnings": 0
+    },
+    {
+      "run": "c3-outlier",
+      "sent": 40501,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "c3-slow",
+      "sent": 40501,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "d1-graceful",
+      "sent": 70726,
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "run": "d1-naive",
+      "sent": 30509,
+      "errors": 9471,
+      "warnings": 0
+    },
+    {
+      "run": "d2-heal",
+      "sent": 80799,
+      "errors": 13698,
+      "warnings": 0
+    }
+  ]
+}

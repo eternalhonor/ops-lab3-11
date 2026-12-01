@@ -1,0 +1,29 @@
+{
+  "steps": [
+    {
+      "step": "1",
+      "target_rps": "168",
+      "start_unix": "1796149948",
+      "end_unix": "1796150188",
+      "start_local": "02:32:28",
+      "sent": "40501",
+      "ok": "40265",
+      "http_err": "88",
+      "timeout": "148",
+      "net_err": "0",
+      "dropped": "0",
+      "ok_rps": "167.8",
+      "error_rate": "0.0058",
+      "mean_ms": "6.16",
+      "p50_ms": "5.32",
+      "p90_ms": "8.74",
+      "p99_ms": "13.33",
+      "max_ms": "42.72",
+      "slo_good": "0.9942",
+      "lag_p99_ms": "1.06",
+      "gen_cpu_pct": "2",
+      "codes": "502:88",
+      "warn": ""
+    }
+  ]
+}

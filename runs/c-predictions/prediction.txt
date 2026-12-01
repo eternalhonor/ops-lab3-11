@@ -1,0 +1,2 @@
+2026-12-02T02:06:41+0800
+Load=2C=167.860; default check 1s/timeout 0.5s/fall3: exit detected by scaler polling or checks (~2-4.5s), pause by checks (~3-4.5s). Errors before detection approximately load/3*delay, stopped target may be removed sooner. Sensitive fall1 detects 2s pause more readily, may falsely eject recovering services. Slow CPU affects business compute while cheap /readyz can remain healthy.

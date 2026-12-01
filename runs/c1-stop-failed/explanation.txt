@@ -1,0 +1,1 @@
+Aborted C1 attempt: systemctl signalled the main process but returned EINVAL while signalling auxiliary processes. Strict injection helper exited and the orchestration stopped. Formal C1 will be rerun from a fresh pool with --kill-whom=main; each service is a single Go process. This directory is preserved as failure evidence, not included in formal comparisons.

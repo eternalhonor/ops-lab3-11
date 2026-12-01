@@ -1,0 +1,2 @@
+2026-12-02T00:18:01+0800
+Initial 192M remedy underestimated peak because OOM removed samples. Before retest: measure target 20 rps at 512M, use observed maximum memory and GC-adjusted peak inflight, then add 10% and round upward. Finite test does not establish an unbounded Poisson worst case.

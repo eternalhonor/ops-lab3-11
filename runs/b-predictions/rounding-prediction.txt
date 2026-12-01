@@ -1,0 +1,2 @@
+2026-12-02T01:19:18.637272+08:00
+Before the final comparisons: upper=119.9, C=83.93, 4C=335.72. Nearest-10 plan gives P=340, 1.275% above 4C. Nominal four replicas under the requested scaling ratio; strictly ceil(P/C)=5 if 0.7 is an inviolable threshold. This lab keeps the required maximum of four and the controller has 10% tolerance. Therefore verify the rounded plan using the measured fixed baseline, rather than claiming a mathematical guarantee of no SLO gaps.

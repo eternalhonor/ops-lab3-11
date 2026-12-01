@@ -1,5 +1,7 @@
 # enroll-lab：实验 3 的统一示例
 
+第11组的实测报告见 [LAB3.md](LAB3.md)，原始记录在 [runs/](runs/)，终端核验步骤见 [REPRODUCE.md](REPRODUCE.md)。本次只完成必做A～E，选做未做；测量日期按原始时间戳记录。原始文件的SHA256清单为 [MEASUREMENTS.sha256](MEASUREMENTS.sha256)，自动核对结果为 [DATA-AUDIT.json](DATA-AUDIT.json)。下文保留课程示例的使用说明。
+
 > 实验要求、任务步骤、检查点和评分见 Canvas 上发布的《实验 3：资源管理与应用运维》指导书。本仓库只提供示例代码和工具，不含指导书。
 
 在实验 2 的选课后端 `enrolld` 的基础上，加了一个负载均衡器 `lbd` 和一个伸缩控制环 `scaler`，在一台主机上组成一个缩小了的集群：每个 `enrolld` 实例由 systemd 启动，各占一个 cgroup（CPU 配额、内存上限），`lbd` 分发流量并做健康检查，`scaler` 按信号增减实例。**服务本身不是重点**，它的作用是提供一个结果可预测、也可测量的对象。
