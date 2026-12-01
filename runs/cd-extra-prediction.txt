@@ -1,0 +1,3 @@
+2026-12-02T01:33:26.102401+08:00
+Before C/D measurements, using final load round(2C)=168 rps: one of three replicas receives about 56 rps. Default detection 2-4.5 s gives about 112-252 affected requests before detection, not a guarantee of all failures.
+D1 naive premeasurement error prediction: each of 3 replicas is forced up while warming for 60 s, so 3*(168/3)*60 = about 10080 failed requests, plus connection-transition effects. Health checks can reduce routing to unready replicas and alter this count, so this is a rough first-order estimate, not a measured value. Graceful expected ~3*(20+60+3+2)=255 s with enough spare capacity; expect near-zero transition errors.
